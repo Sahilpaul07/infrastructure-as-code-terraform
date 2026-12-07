@@ -1,0 +1,10 @@
+# Lab verification report
+Account/project and region: [record nonsecret identifiers]
+Architecture and allowed traffic: [diagram/reference]
+Versions and configuration: [record]
+Positive test: [expected, actual, timestamp and evidence]
+Negative/permission test: [expected and actual]
+Failure/retry/rollback scenario: [record]
+Costs/limits observed: [record]
+Cleanup results and remaining resources: [record]
+Limitations and student changes: [record]
