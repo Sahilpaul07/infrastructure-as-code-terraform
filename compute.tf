@@ -24,6 +24,10 @@ resource "aws_instance" "web" {
     http_tokens = "required"
   }
 
+  lifecycle {
+    ignore_changes = [user_data]
+  }
+
   root_block_device {
     encrypted   = true
     volume_type = "gp3"
@@ -48,12 +52,18 @@ resource "aws_instance" "db" {
     apt-get install -y mysql-server
     systemctl enable mysql
     systemctl start mysql
+
     sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/mysql/mysql.conf.d/mysqld.cnf
+
     systemctl restart mysql
   EOF
 
   metadata_options {
     http_tokens = "required"
+  }
+
+  lifecycle {
+    ignore_changes = [user_data]
   }
 
   root_block_device {
